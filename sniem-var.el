@@ -76,8 +76,7 @@ The `t' key in `sniem-mark' toggles its membership at runtime."
 
 (defcustom sniem-last-point-small-motions
   '(sniem-forward-char sniem-backward-char
-    sniem-next-line sniem-prev-line
-    sniem-beginning-of-line sniem-end-of-line)
+    sniem-next-line sniem-prev-line)
   "Small motions that never replace an existing last point.
 They still initialize it when it is nil, so last-point operations
 remain available in a fresh buffer.  A repeated small motion (one

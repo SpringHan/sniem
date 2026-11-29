@@ -102,10 +102,10 @@ buffer-local marker, so edits before it move it along with the text.
 
 To keep local navigation from destroying an origin, the motions in
 `sniem-last-point-small-motions` do not replace an existing last point: plain character
-and line movement (`h`, `j`, `k`, `l`) and `b`/`B`. They still initialize it when it is
-nil, and a numeric prefix makes a repeated small motion count as a large move. Larger
-jumps — word/symbol motion, `f`/`F`, paging, the `sniem-5-*` motions, line jumps, object
-catch, and comment-mark jumps — do replace it.
+and line movement (`h`, `j`, `k`, `l`). They still initialize it when it is nil, and a
+numeric prefix makes a repeated small motion count as a large move. Larger jumps —
+word/symbol motion, `f`/`F`, paging, line-boundary motions (`b`/`B`), the `sniem-5-*`
+motions, line jumps, object catch, and comment-mark jumps — do replace it.
 
 - The `p` sub-commands of the delete, change, yank, and mark menus operate from
   `last-point` to the cursor.

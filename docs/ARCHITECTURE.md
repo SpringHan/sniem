@@ -130,15 +130,16 @@ it records `(point)` as the last point unless:
 - the motion is in `sniem-last-point-small-motions` and a last point already exists.
 
 The small-motion exemption keeps plain character and line movement (`sniem-forward-char`,
-`sniem-backward-char`, `sniem-next-line`, `sniem-prev-line`, and the line boundary
-commands) from destroying an origin. A small motion still initializes the last point when
-it is nil, so last-point operations remain usable in a fresh buffer. A non-nil prefix
-argument other than the integer 1 (or -1) also makes a small motion record the point,
-because a repeated move is no longer local.
+`sniem-backward-char`, `sniem-next-line`, `sniem-prev-line`) from destroying an origin. A
+small motion still initializes the last point when it is nil, so last-point operations
+remain usable in a fresh buffer. A non-nil prefix argument other than the integer 1 (or
+-1) also makes a small motion record the point, because a repeated move is no longer
+local.
 
 Composite motions pass `non-point-set` to their inner motions so only the outermost
-motion updates the marker. All `sniem-5-*` motions, word/symbol motion, find, paging,
-line jumps, object catch, and comment-mark jumps therefore replace the last point.
+motion updates the marker. Line-boundary motions (`sniem-beginning-of-line`,
+`sniem-end-of-line`), all `sniem-5-*` motions, word/symbol motion, find, paging, line
+jumps, object catch, and comment-mark jumps therefore replace the last point.
 
 `sniem-move-last-point` (`.`) explicitly moves the marker to point, then toggles the
 lock state through `sniem-lock-unlock-last-point`. That toggle is existing behavior and
