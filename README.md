@@ -120,12 +120,19 @@ motions, line jumps, object catch, and comment-mark jumps — do replace it.
   moving point, so the next `p` operation can use that origin.
   `sniem-goto-last-point-from-trail` jumps to a trail entry instead. The trail keeps
   `sniem-last-point-trail-size` entries (16 by default).
-- The two trail commands are not bound by default so they cannot shadow personal leader
-  bindings. Bind them where they fit:
+- `sniem-goto-last-point-from-trail` is bound to `:` in the default leader keymap.
+  `sniem-last-point-from-trail` is intentionally left unbound so a default binding
+  cannot shadow personal leader configuration. Bind it where it fits:
 
   ```elisp
   (sniem-leader-set-key
-   "C-n" #'sniem-last-point-from-trail
+   "C-n" #'sniem-last-point-from-trail)
+  ```
+
+  Bind the jump command too if you prefer another key:
+
+  ```elisp
+  (sniem-leader-set-key
    "C-N" #'sniem-goto-last-point-from-trail)
   ```
 
@@ -153,6 +160,7 @@ The useful default leader bindings are:
 | `b` | Keypad with a `C-M-` prefix |
 | `SPC` | Replay the buffer's original `SPC` command |
 | `TAB` | `sniem-shift` |
+| `:` | `sniem-goto-last-point-from-trail` |
 
 Add your own bindings with `sniem-leader-set-key`:
 

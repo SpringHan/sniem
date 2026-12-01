@@ -114,11 +114,19 @@ keymap；切换到其中一种状态时，其它状态会被关闭。
   但不移动光标，因此后续 `p` 操作可以用它作为起点。
   `sniem-goto-last-point-from-trail` 则直接跳到所选位置。列表默认保留
   `sniem-last-point-trail-size` 个位置（16 个）。
-- 两个回溯命令默认不绑定按键，避免覆盖个人的 leader 配置。可以按需绑定：
+- `sniem-goto-last-point-from-trail` 默认绑定在 leader 的 `:` 上。
+  `sniem-last-point-from-trail` 则有意不绑定，避免默认按键覆盖个人的 leader 配置。
+  可以按需绑定：
 
   ```elisp
   (sniem-leader-set-key
-   "C-n" #'sniem-last-point-from-trail
+   "C-n" #'sniem-last-point-from-trail)
+  ```
+
+  如果想换一个键执行跳转，也可以重新绑定：
+
+  ```elisp
+  (sniem-leader-set-key
    "C-N" #'sniem-goto-last-point-from-trail)
   ```
 
@@ -145,6 +153,7 @@ normal 状态下的 `n` 和 `N` 仍保持原来的锁定/跳转行为，不受�
 | `b` | 以 `C-M-` 为前缀的 keypad |
 | `SPC` | 重新执行缓冲区原有的 `SPC` 命令 |
 | `TAB` | `sniem-shift` |
+| `:` | `sniem-goto-last-point-from-trail` |
 
 用 `sniem-leader-set-key` 添加自己的绑定：
 

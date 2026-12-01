@@ -164,8 +164,9 @@ Commands:
 - `sniem-goto-last-point-from-trail` prompts for a trail entry and jumps to it. The point
   left behind becomes the new last point unless the last point is locked.
 
-Neither command is bound in the default leader keymap. The commands are opt-in so a
-default binding cannot shadow a user's leader configuration.
+`sniem-goto-last-point-from-trail` is bound to `:` in the default leader keymap.
+`sniem-last-point-from-trail` is intentionally left unbound so a default binding cannot
+shadow a user's leader configuration; bind it with `sniem-leader-set-key` when needed.
 
 The completion labels show the trail index, relative line distance, absolute line and
 column, and a short line snippet. The current last point and the current point are
@@ -447,7 +448,9 @@ currently bound to those keys. It requires `sniem-keyboard-layout` to be set.
   transient bookkeeping; use `sniem--last-point-position` for reads.
 - Treat `sniem-last-point-trail` as state. Its entries are markers and can be dead,
   foreign, duplicated, or outside the current narrowing; filter them before display.
-- The normal-state `n` and `N` are lock/jump; the trail commands are leader `n`/`N`.
+- The normal-state `n` and `N` are lock/jump. The trail commands live in the leader
+  keymap: `:` runs `sniem-goto-last-point-from-trail`, while
+  `sniem-last-point-from-trail` has no default binding.
 - `sniem--last-point-span` is ordered but may be empty. Check for an empty span before
   copying or previewing.
 - The marker may be dead or belong to another buffer. `sniem--last-point-position`
