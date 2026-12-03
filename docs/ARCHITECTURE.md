@@ -324,6 +324,17 @@ with object catch, which selects whole pairs including delimiters.
 skips empty ranges, and saves to the kill ring before deleting. This makes reversed
 last-point spans safe.
 
+`sniem-change-number` adds its DELTA argument to the number at point. It uses the
+`number` thing for bounds, accepts both directions through the same command, and keeps
+point at the same relative offset within the replacement. Interactively the prefix
+argument supplies DELTA. The replacement is produced by `number-to-string`, so
+hexadecimal input is rewritten in decimal notation.
+
+In `sniem-normal-state-keymap`, `+` is bound directly to `sniem-change-number`, so a
+numeric prefix supplies the delta, while `_` is bound to a lambda that passes `-1` and
+therefore always subtracts exactly one. These bindings replace the former
+`kill-current-buffer` and `kill-buffer-and-window` keys.
+
 `sniem-paste` has a paged kill-ring UI and a special clipboard stored in
 `sniem-special-clipboard`. Special-clipboard yanks go through `sniem-yank--special` and
 never touch the kill ring.

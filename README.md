@@ -18,6 +18,7 @@ home row.
 - **Leader key** with a keypad for `C-`, `M-`, and `C-M-` prefixes.
 - **Object catch** — select the nearest pair, its parent, or a pair of a given type,
   with awareness of nesting, strings, and escapes.
+- **Number editing** — add to or subtract from the number under the cursor.
 - **Marked content** — keep a set of overlays as a scratch list of regions, tag them,
   jump between them, and edit them all at once.
 - **Middle-keyboard numeric argument** — type numbers with the home row instead of the
@@ -265,8 +266,7 @@ Other:
 | `z` | `sniem-center` | Center the line: `z` center, `t` top, `b` bottom. |
 | `Q` | `save-buffers-kill-terminal` | Exit Emacs. |
 | `;` | `sniem-keyboard-quit` | `C-g`; while a region is active during macro recording, deactivates the region instead of aborting the recording. |
-| `-` | `kill-current-buffer` | Kill the current buffer. |
-| `_` | `kill-buffer-and-window` | Kill the buffer and its window. |
+| `+` / `_` | `sniem-change-number` | Add one to / subtract one from the number under the cursor. |
 | `.` | `sniem-move-last-point` | Move `last-point` to the cursor. |
 | `?` | `sniem-cheatsheet` | Show the generated cheatsheet. |
 
@@ -409,6 +409,22 @@ current selection; `C-RET` and `C-M-RET` first read an opening character. `(`/`[
 and their closing counterparts offer quick access without a prompt. In `EXPAND`, the
 direction can be reversed with `/`, the last catch repeated with `r`, and the selection
 can be extended to adjacent structures with `.`.
+
+### Number editing
+
+`sniem-change-number` adds its argument to the number at point. The same command
+increments and decrements:
+
+```elisp
+(sniem-change-number 1)   ; Add one.
+(sniem-change-number -1)  ; Subtract one.
+```
+
+In `NORMAL` state, `+` is bound directly to the command with a default delta of one,
+while `_` calls it with `-1`; the latter always subtracts exactly one. When `+` is called
+with a numeric prefix, that prefix becomes the delta, so `M-- +` subtracts one and `C-u
+5 +` adds five. The command keeps point inside the number and signals a user error when
+there is no number at point. Numbers are rewritten in decimal notation.
 
 ### Search and occurrence navigation
 

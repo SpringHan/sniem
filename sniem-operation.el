@@ -382,6 +382,27 @@ multi-character connnectors."
                      (upcase char)))))
   (sniem-search--refresh-overlay-display))
 
+(defun sniem-change-number (delta)
+  "Add DELTA to the number at point.
+DELTA is normally 1 or -1; interactively it comes from the numeric
+prefix, so a negative prefix subtracts.  The number is rewritten in
+decimal notation and point keeps its relative offset inside it.
+Signal a user error when there is no number at point."
+  (interactive "p")
+  (let ((bounds (bounds-of-thing-at-point 'number)))
+    (unless bounds
+      (user-error "[Sniem]: There's no number at point!"))
+    (let* ((begin (car bounds))
+           (end (cdr bounds))
+           (offset (max 0 (min (- (point) begin)
+                               (- end begin))))
+           (text (number-to-string (+ (number-at-point) delta))))
+      (goto-char begin)
+      (delete-region begin end)
+      (insert text)
+      (goto-char (min (+ begin (length text))
+                      (+ begin offset))))))
+
 (defun sniem-replace-char (char)
   "Replace the CHAR under cursor."
   (interactive "c")
