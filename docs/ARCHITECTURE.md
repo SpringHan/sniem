@@ -335,6 +335,18 @@ numeric prefix supplies the delta, while `_` is bound to a lambda that passes `-
 therefore always subtracts exactly one. These bindings replace the former
 `kill-current-buffer` and `kill-buffer-and-window` keys.
 
+`sniem-sort-numbers` operates on the active region and reads a regexp, using
+`sniem-sort-numbers-regexp` as the prompt default. It scans each line separately and
+requires a non-empty capture group 1; only that group is replaced. More than one match
+on a non-empty line is an error, while unmatched lines are unchanged. The command
+accepts signed decimal integers and records `(start end)` in reading order, then writes
+1, 2, 3, ... to those positions in the same order. It deliberately does not sort the
+original values and pair them with positions: line contents stay put, so renumbering in
+region order is what makes the result consecutive. Replacements run from the end of the
+region so earlier edits do not shift later positions, inside `atomic-change-group` for a
+single undo step; `save-mark-and-excursion` restores point and mark. It has no default
+key.
+
 `sniem-paste` has a paged kill-ring UI and a special clipboard stored in
 `sniem-special-clipboard`. Special-clipboard yanks go through `sniem-yank--special` and
 never touch the kill ring.

@@ -18,7 +18,8 @@ home row.
 - **Leader key** with a keypad for `C-`, `M-`, and `C-M-` prefixes.
 - **Object catch** — select the nearest pair, its parent, or a pair of a given type,
   with awareness of nesting, strings, and escapes.
-- **Number editing** — add to or subtract from the number under the cursor.
+- **Number editing** — add to or subtract from the number under the cursor, or renumber
+  selected integers across lines from 1.
 - **Marked content** — keep a set of overlays as a scratch list of regions, tag them,
   jump between them, and edit them all at once.
 - **Middle-keyboard numeric argument** — type numbers with the home row instead of the
@@ -425,6 +426,19 @@ while `_` calls it with `-1`; the latter always subtracts exactly one. When `+` 
 with a numeric prefix, that prefix becomes the delta, so `M-- +` subtracts one and `C-u
 5 +` adds five. The command keeps point inside the number and signals a user error when
 there is no number at point. Numbers are rewritten in decimal notation.
+
+`sniem-sort-numbers` renumbers selected integers in the active region. It prompts for a
+regexp and uses `sniem-sort-numbers-regexp` as the default. The regexp must contain a
+non-empty first capture group around the integer to sort; only that captured text is
+replaced, so body numbers that the regexp does not match stay untouched. The regexp is
+applied to each line separately, and the number does not have to be at the beginning of
+the line.
+
+Renumbering does not move line contents: the matched integers are rewritten as 1, 2, 3,
+... in region order. Each non-empty line may contain at most one match. A second match
+on the same line signals an error before anything is changed. Lines without a match are
+left unchanged; blank lines are skipped. Only signed integers are accepted, and all
+replacements form a single undo step. The command has no default key.
 
 ### Search and occurrence navigation
 

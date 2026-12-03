@@ -403,6 +403,72 @@ Signal a user error when there is no number at point."
       (goto-char (min (+ begin (length text))
                       (+ begin offset))))))
 
+(defun sniem-sort-numbers (regexp)
+  "Renumber integers matched by REGEXP in the active region.
+REGEXP must contain a non-empty first capture group around the
+integer; only that captured text is replaced.  REGEXP may match
+anywhere in a line, so numbers do not have to start a line.  Each
+non-empty line may have at most one match, and unmatched lines are
+left unchanged.  Matched integers become consecutive numbers starting
+at 1 in region order.  All replacements form one undo step."
+  (interactive
+   (progn
+     (unless (use-region-p)
+       (user-error "[Sniem]: This command requires an active region!"))
+     (list (read-regexp "Number regexp (capture group 1)"
+                        sniem-sort-numbers-regexp))))
+  (unless (use-region-p)
+    (user-error "[Sniem]: This command requires an active region!"))
+  (let ((begin (region-beginning))
+        (end (region-end))
+        records)
+    (save-excursion
+      (goto-char begin)
+      (while (< (point) end)
+        (let ((line-end (min end (line-end-position)))
+              (line (line-number-at-pos))
+              (start 0))
+          (when (< (point) line-end)
+            (let ((text (buffer-substring-no-properties (point) line-end))
+                  found)
+              (while (and (< start (length text))
+                          (string-match regexp text start))
+                (unless (and (match-beginning 1)
+                             (< (match-beginning 1) (match-end 1)))
+                  (user-error "[Sniem]: The regexp needs a non-empty capture group!"))
+                (when found
+                  (user-error "[Sniem]: More than one number matched on line %d!" line))
+                (let ((number-text (substring text
+                                              (match-beginning 1)
+                                              (match-end 1))))
+                  (unless (string-match-p "\\`[+-]?[0-9]+\\'" number-text)
+                    (user-error "[Sniem]: '%s' on line %d is not an integer!"
+                                number-text line))
+                  (setq found t)
+                  (push (list (+ (point) (match-beginning 1))
+                              (+ (point) (match-end 1)))
+                        records))
+                (setq start (match-end 0))))
+            (forward-line 1)))))
+    (unless records
+      (user-error "[Sniem]: No numbers matched in the region!"))
+    (setq records (nreverse records))
+    (let ((number 1)
+          replacements)
+      ;; Line contents stay put, so renumber in reading order instead
+      ;; of pairing sorted values with positions.
+      (dolist (record records)
+        (push (list number (car record) (cadr record))
+              replacements)
+        (setq number (1+ number)))
+      (save-mark-and-excursion
+        (atomic-change-group
+          (dolist (replacement replacements)
+            (goto-char (nth 1 replacement))
+            (delete-region (nth 1 replacement) (nth 2 replacement))
+            (insert (number-to-string (car replacement))))))
+      (message "[Sniem]: Renumbered %d numbers." (length records)))))
+
 (defun sniem-replace-char (char)
   "Replace the CHAR under cursor."
   (interactive "c")

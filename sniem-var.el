@@ -52,6 +52,14 @@ keep it attached to the same text.")
   :type 'boolean
   :group 'sniem)
 
+(defcustom sniem-sort-numbers-regexp "\\([0-9]+\\)\\.[[:space:]]"
+  "Default regexp for `sniem-sort-numbers'.
+It must contain a capture group around the integer to sort.  The
+command offers this value as the default when prompting for a
+regexp, so users can change the pattern without editing code."
+  :type 'regexp
+  :group 'sniem)
+
 (defcustom sniem-last-point-trail-hint t
   "If non-nil, show visible last-point trail positions in menus.
 The hints use the motion-hint face and only appear in the selected
